@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Flow MCP Bridge</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <img class="logo" src="icons/icon128.png" alt="">
+      <div class="brand">
+        <h1>Google Flow MCP</h1>
+        <p>Chrome bridge <span id="version">v0.1.0</span></p>
+      </div>
+      <span class="badge">Unofficial</span>
+    </header>
+
+    <section id="hero" class="hero hero-wait" aria-live="polite">
+      <div id="hero-icon" class="hero-icon" aria-hidden="true">…</div>
+      <div class="hero-copy">
+        <h2 id="hero-title">Checking your setup…</h2>
+        <p id="hero-text">Looking for the local bridge and your Flow tab.</p>
+      </div>
+    </section>
+
+    <section class="card status-card" aria-label="Connection status">
+      <div class="status-row">
+        <span id="bridge-dot" class="dot dot-wait"></span>
+        <span class="label">Local bridge</span>
+        <span id="bridge-status" class="pill pill-wait">Checking…</span>
+      </div>
+      <div class="status-row">
+        <span id="worker-dot" class="dot dot-wait"></span>
+        <span class="label">Flow tab</span>
+        <span id="worker-status" class="pill pill-wait">Checking…</span>
+      </div>
+      <div id="worker-url" class="url" hidden></div>
+      <div id="account-divider" class="divider" hidden></div>
+      <div id="account-row" class="status-row account-row" hidden>
+        <span id="account-dot" class="dot dot-ok"></span>
+        <span class="label">Account</span>
+        <span class="account-meta">
+          <span id="account-email" class="account-email"></span>
+          <span id="credits-chip" class="credits" hidden></span>
+        </span>
+      </div>
+    </section>
+
+    <button id="open-flow" class="btn-primary" type="button">
+      <span id="open-flow-label">Open flow.google.com</span>
+      <span class="btn-arrow" aria-hidden="true">↗</span>
+    </button>
+
+    <section id="setup-section" class="card section" hidden>
+      <div class="section-head">
+        <h3>Finish setup</h3>
+        <span class="section-meta">3 quick steps</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <div class="step-copy">
+            <strong>Open and sign in to Flow</strong>
+            <span>Keep <code>flow.google.com</code> open in this Chrome window.</span>
+          </div>
+          <span id="step-flow" class="step-state">To do</span>
+        </li>
+        <li>
+          <div class="step-copy">
+            <strong>Install the CLI</strong>
+            <span>Run this once inside the cloned <code>flow-google-mcp</code> folder.</span>
+            <div class="cmd">
+              <code>npm install &amp;&amp; npm link</code>
+              <button class="copy" type="button" data-copy="npm install &amp;&amp; npm link">Copy</button>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-copy">
+            <strong>Start the local bridge</strong>
+            <span>Any <code>flow</code> command starts it automatically. Keep Chrome open.</span>
+            <div class="cmd">
+              <code>flow status</code>
+              <button class="copy" type="button" data-copy="flow status">Copy</button>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="ready-section" class="card section" hidden>
+      <div class="section-head">
+        <h3>Try it now</h3>
+        <span class="section-meta">terminal</span>
+      </div>
+      <div class="cmd-stack">
+        <div class="cmd">
+          <code>flow image "A paper boat at sunrise"</code>
+          <button class="copy" type="button" data-copy='flow image "A paper boat at sunrise"'>Copy</button>
+        </div>
+        <div class="cmd">
+          <code>flow video "Waves at sunrise"</code>
+          <button class="copy" type="button" data-copy='flow video "Waves at sunrise" --model omni --resolution 360p --duration 3 --max-credits 12'>Copy</button>
+        </div>
+      </div>
+      <p class="fine">Images use 0 credits. Video spends credits — options: <code>--model omni --resolution 360p --duration 3 --max-credits 12</code>.</p>
+    </section>
+
+    <details class="card details" id="mcp-details">
+      <summary>
+        <span class="summary-title">Use with your AI agent <span class="summary-tag">MCP</span></span>
+        <span class="chev" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="details-body">
+        <p class="fine">After <code>npm link</code>, add this to Claude Desktop, Cursor, Claude Code or any MCP client:</p>
+        <div class="cmd codeblock">
+          <pre id="mcp-config">{
+  "mcpServers": {
+    "google-flow": {
+      "command": "flow-mcp"
+    }
+  }
+}</pre>
+          <button class="copy" type="button" data-copy-target="mcp-config">Copy</button>
+        </div>
+        <p class="fine">Claude Code one-liner: <code>claude mcp add --scope user flow -- flow-mcp</code></p>
+      </div>
+    </details>
+
+    <footer>
+      <span>Setup + screenshots: <code>docs/SETUP.md</code></span>
+      <span class="dot-sep">·</span>
+      <span>Not affiliated with Google</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "flow-google-mcp",
+  "version": "0.1.0",
+  "description": "Chrome extension + local MCP server + CLI for Google Flow (flow.google.com): generate images and videos, animate images and edit videos with your own signed-in Flow session.",
+  "type": "module",
+  "license": "MIT",
+  "author": "flow-google-mcp contributors",
+  "keywords": [
+    "google-flow",
+    "flow.google.com",
+    "mcp",
+    "model-context-protocol",
+    "chrome-extension",
+    "veo",
+    "omni",
+    "nano-banana",
+    "ai-video",
+    "ai-image"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "extension",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "bin": {
+    "flow": "bin/flow.js",
+    "flow-mcp": "bin/flow-mcp.js"
+  },
+  "scripts": {
+    "start": "node src/mcp.js",
+    "mcp": "node src/mcp.js",
+    "bridge": "node src/bridge.js",
+    "flow": "node bin/flow.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  }
+}

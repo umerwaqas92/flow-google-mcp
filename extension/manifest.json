@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Google Flow MCP Bridge",
+  "version": "0.1.0",
+  "description": "Connects a local MCP server to your signed-in Google Flow session so agents can create images and videos from flow.google.com.",
+  "minimum_chrome_version": "116",
+  "permissions": ["tabs", "storage", "alarms", "debugger"],
+  "host_permissions": ["https://flow.google.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Google Flow MCP Bridge",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-off16.png",
+      "32": "icons/icon-off32.png",
+      "48": "icons/icon-off48.png",
+      "128": "icons/icon-off128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://flow.google.com/*"],
+      "js": ["content/page.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://flow.google.com/*"],
+      "js": ["content/relay.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

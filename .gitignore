@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local logs, secrets and runtime state
+.env
+.env.*
+*.log
+.flow-mcp/
+coverage/
+tmp/
+temp/
+.DS_Store
+
+# Generated media / test artifacts
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+!extension/icons/*.png
+!docs/images/*.png
