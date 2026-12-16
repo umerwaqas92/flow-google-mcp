@@ -412,6 +412,8 @@ If this project saves you time, please **star the repository** and share it with
 
 ⭐ [https://github.com/umerwaqas92/flow-google-mcp](https://github.com/umerwaqas92/flow-google-mcp)
 
+Launch posts and write-ups are collected in [docs/articles/README.md](docs/articles/README.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). This is an independent, unofficial project and is not affiliated with or endorsed by Google.
