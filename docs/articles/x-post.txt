@@ -1,0 +1,7 @@
+Google Flow has no public API.
+
+I built an open-source Chrome extension + MCP server so AI agents can create images & videos on flow.google.com with your own account — no API key or cookie export.
+
+Images, Veo/Omni video, image-to-video, edits.
+
+⭐ https://github.com/umerwaqas92/flow-google-mcp
