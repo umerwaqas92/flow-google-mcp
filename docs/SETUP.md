@@ -272,3 +272,11 @@ Then remove the extension from `chrome://extensions` and delete the project fold
 | **Chrome needs a debugger** error | Close DevTools for the Flow tab. The extension uses `chrome.debugger` briefly for trusted clicks and file uploads. |
 
 Still stuck? Open an issue with `flow status --json` and `flow bridge --status` output (remove anything private first). See [SECURITY.md](../SECURITY.md) for what never to share.
+
+---
+
+## Enjoying it?
+
+⭐ **Don't forget to star the repository!** It helps other Flow users find the setup guide and project:
+
+[https://github.com/umerwaqas92/flow-google-mcp](https://github.com/umerwaqas92/flow-google-mcp)

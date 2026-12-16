@@ -15,6 +15,8 @@ A **Chrome extension + local MCP server + CLI** that lets AI agents create media
 
 > **New here?** Follow **[docs/SETUP.md](docs/SETUP.md)** — a complete step-by-step guide with screenshots for installing the CLI, loading the extension in Chrome, and creating your first image and video.
 
+⭐ **Don't forget to star this repo if it helps you!** It helps other Flow users find the project: [github.com/umerwaqas92/flow-google-mcp](https://github.com/umerwaqas92/flow-google-mcp)
+
 ---
 
 ## Architecture
@@ -403,6 +405,12 @@ When Flow changes its UI or internal payloads, please open an issue with the err
 ### Prior art & credits
 
 The RPC ids, payload shapes and Flow record layouts were verified against the live `flow.google.com` app and informed by public community documentation, especially the MIT-licensed [gflow-cli](https://github.com/ffroliva/gflow-cli) wire-protocol docs and experiments, and the Chrome-extension bridge pattern demonstrated by [qDeizer/flow-mcp](https://github.com/qDeizer/flow-mcp).
+
+## Support the project
+
+If this project saves you time, please **star the repository** and share it with others:
+
+⭐ [https://github.com/umerwaqas92/flow-google-mcp](https://github.com/umerwaqas92/flow-google-mcp)
 
 ## License
 
