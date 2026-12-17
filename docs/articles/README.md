@@ -11,7 +11,7 @@ Copies of the launch posts published for **flow-google-mcp**. Feel free to reuse
 | **Reddit · r/mcp** | [I built a Chrome extension + MCP server for Google Flow](https://www.reddit.com/r/mcp/comments/1ymbg4q/i_built_a_chrome_extension_mcp_server_for_google/) | Dec 2026 |
 | **X (Twitter)** | [Launch post @umer_waqas_93](https://x.com/umer_waqas_93/status/2133214142735753417) | Dec 2026 |
 | **LinkedIn** | [Launch post](https://www.linkedin.com/feed/update/urn:li:activity:7538980329689149443/) | Dec 2026 |
-| **YouTube** | [flow-google-mcp — let AI agents create images & videos on Google Flow (open source)](https://youtu.be/2IVNDy86uj4) | Dec 2026 |
+| **YouTube** | [Google Flow MCP server — let Claude, Cursor & Codex create images & videos, no API key (open source)](https://youtu.be/2IVNDy86uj4) | Dec 2026 |
 | **YouTube Shorts** | [Google just dropped Gemini Titanium 🤖 63.5% on ExploitBench PLUS](https://youtube.com/shorts/MF06yjOy_eE) | Dec 2026 |
 
 ## Drafts in this folder
