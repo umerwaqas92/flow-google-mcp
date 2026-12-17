@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Flow MCP Server — flow-google-mcp (unofficial)</title>
+<meta name="description" content="flow-google-mcp is an unofficial Google Flow MCP server: a Chrome extension + local MCP server + CLI that lets Claude, Claude Code, Cursor, Codex and OpenCode generate Nano Banana images and Veo 3.1 / Omni videos on flow.google.com with your own account — no API key, no cookie export.">
+<meta name="keywords" content="Google Flow MCP server, Google Flow MCP, flow-google-mcp, flow-mcp, Google Flow API, Google Flow CLI, MCP server, Model Context Protocol, Chrome extension, Claude, Claude Code, Cursor, Codex, OpenCode, Nano Banana, Veo 3.1, Omni 1.2, image-to-video, AI video">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://umerwaqas92.github.io/flow-google-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Flow MCP Server — flow-google-mcp (unofficial)">
+<meta property="og:description" content="Unofficial Chrome extension + local MCP server + CLI so AI agents can create images and videos on Google Flow with your own account — no API key, no cookie export.">
+<meta property="og:url" content="https://umerwaqas92.github.io/flow-google-mcp/">
+<meta property="og:image" content="https://raw.githubusercontent.com/umerwaqas92/flow-google-mcp/main/docs/images/cli-generate.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Flow MCP Server — flow-google-mcp (unofficial)">
+<meta name="twitter:description" content="Chrome extension + local MCP server + CLI for Google Flow: Nano Banana images, Veo 3.1 / Omni videos, image-to-video and edits. Works with Claude, Cursor, Codex, OpenCode.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/umerwaqas92/flow-google-mcp/main/docs/images/cli-generate.png">
+<style>
+:root{--ink:#0a0c18;--panel:#11142a;--line:#242a4a;--cream:#fff4dc;--text:#e8ecff;--muted:#9aa5c8;--blue:#4f9dff;--cyan:#22d3ee;--green:#2ee66b;--yellow:#ffd60a;--pink:#ff4fa3;--orange:#ff8a00}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 15% 0%,#162a6e 0%,transparent 55%),radial-gradient(800px 600px at 90% 10%,#4a1360 0%,transparent 55%),linear-gradient(160deg,#070914,#0b0d20 55%,#070812);color:var(--text);font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;letter-spacing:.5px;font-size:22px;text-transform:uppercase;color:#fff;text-decoration:none}
+.brand span{color:var(--yellow)}
+nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;margin-left:18px}
+nav a:hover{color:#fff}
+.hero{padding:54px 0 36px}
+.pill{display:inline-block;font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:15px;background:var(--yellow);color:var(--ink);border:3px solid #000;border-radius:999px;padding:6px 16px;box-shadow:5px 5px 0 #000;transform:rotate(-1.5deg)}
+h1{font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;font-size:clamp(40px,6vw,78px);margin:22px 0 18px;color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+h1 .grad{background:linear-gradient(90deg,#5aa9ff,#22d3ee 40%,#2ee66b 65%,#ffd60a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2vw,21px);color:#cdd6f5;max-width:820px}
+.lead b{color:#fff}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;letter-spacing:.6px;text-transform:uppercase;font-size:19px;text-decoration:none;padding:14px 24px;border-radius:14px;border:3px solid #000;box-shadow:6px 6px 0 #000;color:var(--ink);background:var(--yellow);transition:transform .08s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.alt{background:#fff}
+.btn.ghost{background:var(--ink);color:#fff;border-color:#3b4270;box-shadow:6px 6px 0 #000}
+.btn.ghost:hover{border-color:var(--cyan)}
+.shot{margin:34px 0 8px;border:4px solid #000;border-radius:18px;overflow:hidden;box-shadow:12px 12px 0 #000;background:#0d1024}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px;font-size:14px;color:var(--muted);background:#0c0f20;border-top:3px solid #000}
+section{padding:44px 0;border-top:1px solid rgba(255,255,255,.08)}
+h2{font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:.95;letter-spacing:-.005em;color:#fff;margin-bottom:8px}
+h2 .y{color:var(--yellow)}
+.sub{color:var(--muted);margin-bottom:24px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,#11152c,#0d1024);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card .ico{font-size:30px;line-height:1;margin-bottom:10px}
+.card h3{font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.4px;font-size:21px;color:#fff;margin-bottom:6px}
+.card p{font-size:15.5px;color:#b9c3e6}
+.card p b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{font-weight:700;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#0f1330;color:#cfd8f8}
+pre{background:#0b0f22;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:auto;font-family:'Menlo','SF Mono',monospace;font-size:14px;line-height:1.6;color:#dce4ff;margin:14px 0}
+pre .c{color:#7f8bb3}pre .g{color:#2ee66b}pre .y{color:#ffd60a}
+.faq{display:grid;gap:16px}
+.qa{background:#0f1330;border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.qa h3{font-family:'Avenir Next Condensed','Arial Black',sans-serif;font-weight:900;font-size:21px;letter-spacing:.2px;color:#fff;margin-bottom:8px;text-transform:none}
+.qa p{font-size:15.5px;color:#c3ccec}
+.qa p+p{margin-top:8px}
+.qa a{color:var(--cyan)}
+.qa ul{margin:8px 0 0 20px;color:#c3ccec;font-size:15.5px}
+.qa li{margin-bottom:5px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.links a{display:block;text-decoration:none;background:#0f1330;border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:#fff;font-weight:700}
+.links a small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-top:3px}
+.links a:hover{border-color:var(--cyan)}
+footer{padding:34px 0 46px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:14px}
+footer a{color:#cfd8f8}
+.note{background:#1a1430;border:1px dashed #5b4b9a;border-radius:14px;padding:14px 18px;color:#d9d2ff;font-size:14.5px;margin-top:18px}
+code{font-family:'Menlo','SF Mono',monospace;font-size:.92em;background:#1a1f3d;border:1px solid #2a315c;border-radius:6px;padding:1px 6px;color:#e8ecff}
+@media(max-width:640px){nav{display:none}.hero{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/flow-google-mcp/">flow-google-mcp <span>★</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#quick-start">Quick start</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://github.com/umerwaqas92/flow-google-mcp">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <span class="pill">Unofficial · MIT · Open source</span>
+  <h1>Google Flow <span class="grad">MCP server</span> for AI agents</h1>
+  <p class="lead"><b>flow-google-mcp</b> is a <b>Chrome extension + local MCP server + CLI</b> that lets AI agents like <b>Claude, Claude Code, Cursor, Codex and OpenCode</b> create media on <b>Google Flow</b> (<code>flow.google.com</code>) with your own signed-in account. Generate <b>Nano Banana images</b>, <b>Veo 3.1 Lite / Omni 1.2 Flash videos</b>, <b>image-to-video</b> clips, and edit or extend videos — <b>no API key, no password sharing, no cookie export</b>.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/umerwaqas92/flow-google-mcp">⭐ GitHub repo</a>
+    <a class="btn alt" href="https://github.com/umerwaqas92/flow-google-mcp/blob/main/docs/SETUP.md">Setup guide</a>
+    <a class="btn ghost" href="https://youtu.be/2IVNDy86uj4">▶ Watch launch video</a>
+  </div>
+  <figure class="shot">
+    <img src="https://raw.githubusercontent.com/umerwaqas92/flow-google-mcp/main/docs/images/cli-generate.png" alt="Google Flow MCP CLI generating an image and a video on Google Flow" width="1040" height="585">
+    <figcaption><code>flow image</code> and <code>flow video</code> driving Google Flow from a terminal — the same tools are exposed to MCP clients as <code>flow-mcp</code>.</figcaption>
+  </figure>
+</div>
+</div>
+
+<div class="wrap">
+<section id="features">
+  <h2>What it <span class="y">does</span></h2>
+  <p class="sub">One local MCP server and CLI for Google Flow, backed by a Chrome extension that adopts the Flow tab you already have open.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🍌</div><h3>Nano Banana images</h3><p>Text-to-image, image editing and image-to-image with a reference in Flow's manual composer. <b>0 Flow credits</b> — uses the daily image quota.</p></div>
+    <div class="card"><div class="ico">🎬</div><h3>Veo 3.1 Lite &amp; Omni 1.2 videos</h3><p>Text-to-video with 16:9 or 9:16 aspect, 360p or 720p, 3–15s lengths, 1–4 outputs. Shows Flow's <b>estimated credits</b> and enforces a <code>--max-credits</code> cap.</p></div>
+    <div class="card"><div class="ico">🖼️</div><h3>Image-to-video</h3><p>Attach a local image as a <b>Start frame</b> (Frames mode) or through the <b>“+” ingredients picker</b> as a reference image, then animate it with Veo or Omni.</p></div>
+    <div class="card"><div class="ico">✂️</div><h3>Edit &amp; extend videos</h3><p>Upload a clip, describe a natural-language edit or extension, and let Flow Agent do the rest — with approvals auto-accepted only within your credit cap.</p></div>
+    <div class="card"><div class="ico">🧩</div><h3>MCP server + CLI</h3><p><code>flow-mcp</code> (stdio MCP) for Claude Desktop, Claude Code, Cursor, Codex, OpenCode or any agent; <code>flow</code> CLI for terminals. Full-quality downloads saved locally.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3>No API key, no cookie export</h3><p>Your cookies never leave Chrome. The local bridge binds to <code>127.0.0.1:17346</code> only and accepts extension connections only. Nothing is sent to third parties.</p></div>
+  </div>
+  <div class="chips">
+    <span class="chip">Google Flow MCP server</span><span class="chip">flow-mcp</span><span class="chip">Model Context Protocol</span><span class="chip">Claude</span><span class="chip">Claude Code</span><span class="chip">Cursor</span><span class="chip">Codex</span><span class="chip">OpenCode</span><span class="chip">Nano Banana</span><span class="chip">Veo 3.1 Lite</span><span class="chip">Omni 1.2 Flash</span><span class="chip">image-to-video</span><span class="chip">Chrome extension</span><span class="chip">Node.js</span><span class="chip">MIT license</span>
+  </div>
+</section>
+
+<section id="quick-start">
+  <h2>Quick <span class="y">start</span></h2>
+  <p class="sub">Node.js 20+, Google Chrome, and a Google Flow account. Any CLI or MCP command starts the local bridge automatically.</p>
+<pre><span class="c"># 1. Clone and install the CLI + MCP server</span>
+git clone https://github.com/umerwaqas92/flow-google-mcp.git
+cd flow-google-mcp
+npm install &amp;&amp; npm link
+
+<span class="c"># 2. Load the extension once: chrome://extensions → Developer mode → Load unpacked → ./extension</span>
+<span class="c">#    Keep a flow.google.com tab open and signed in, then check status:</span>
+flow status
+
+<span class="c"># 3. Generate media on Google Flow</span>
+flow image <span class="g">"A paper boat on a calm lake at sunrise"</span>
+flow video <span class="g">"Waves at sunset, gentle push-in"</span> --model omni --resolution 360p --duration 3 --max-credits 12</pre>
+  <p class="sub">Then add <code>flow-mcp</code> as a stdio MCP server in Claude Desktop, Claude Code, Cursor, Codex or OpenCode — configs for each are in the <a href="https://github.com/umerwaqas92/flow-google-mcp#connect-an-mcp-client" style="color:var(--cyan)">Connect an MCP client</a> section of the README.</p>
+  <div class="note">Unofficial project. Not affiliated with or endorsed by Google. It automates the Flow web app on your own account, so Google's terms and your Flow plan/credits apply; Flow's internal interface can change at any time.</div>
+</section>
+
+<section id="faq">
+  <h2>Google Flow MCP server — <span class="y">FAQ</span></h2>
+  <div class="faq">
+    <div class="qa"><h3>Is there an MCP server for Google Flow?</h3><p>Yes. <b>flow-google-mcp</b> is an open-source, unofficial MCP server for Google Flow (<code>flow.google.com</code>). It runs locally as <code>flow-mcp</code> (stdio transport) and exposes Flow actions as MCP tools that any MCP client can call — Claude Desktop, Claude Code, Cursor, Codex, OpenCode or your own agent. A Chrome extension connects the server to your signed-in Flow tab; nothing is sent to a third-party server.</p></div>
+    <div class="qa"><h3>Does Google Flow have a public API?</h3><p>No. Google Flow has no public API, so this project drives the real Flow web app in your Chrome window instead of replaying hidden endpoints or asking for cookies. Generations run on your own Flow plan and credits, and account protections / reCAPTCHA stay intact.</p></div>
+    <div class="qa"><h3>How is this different from other Google Flow MCP servers?</h3>
+      <ul>
+        <li><b>No cookie export or password sharing:</b> the extension uses the Flow tab already open in Chrome instead of asking you to paste Google cookies into a script.</li>
+        <li><b>Chrome extension, not a separate browser:</b> it adopts your existing <code>flow.google.com</code> tab — no new browser window and no Playwright profile to sign in again.</li>
+        <li><b>Localhost-only bridge:</b> the bridge listens on <code>127.0.0.1:17346</code> and accepts extension connections only.</li>
+        <li><b>Credit guardrails:</b> video commands show Flow's estimate and respect <code>--max-credits</code>; Flow Agent approvals are auto-accepted only within your cap.</li>
+        <li><b>MCP + CLI in one:</b> use <code>flow-mcp</code> from an agent or <code>flow</code> from a terminal (<code>flow image</code>, <code>flow video</code>, <code>flow edit-image</code>, <code>flow edit-video</code>, <code>flow extend-video</code>).</li>
+      </ul>
+    </div>
+    <div class="qa"><h3>How do I connect Google Flow to Claude, Claude Code, Cursor, Codex or OpenCode?</h3><p>Install the package, load the unpacked extension once, then add the <code>flow-mcp</code> stdio server to your client's MCP config. Ready-to-paste configs for Claude Code, Claude Desktop, Cursor and OpenCode are in the <a href="https://github.com/umerwaqas92/flow-google-mcp#connect-an-mcp-client">README</a>; the full walkthrough with screenshots is in <a href="https://github.com/umerwaqas92/flow-google-mcp/blob/main/docs/SETUP.md">docs/SETUP.md</a>.</p></div>
+    <div class="qa"><h3>Can it generate Nano Banana images and Veo / Omni videos?</h3><p>Yes. Images use Flow's Nano Banana model (0 Flow credits, daily image quota). Video supports Veo 3.1 Lite (720p, 8s) and Omni 1.2 Flash (360p/720p, 3–15s), with 16:9 or 9:16 aspect ratio, an optional start frame or reference image (image-to-video), and 1–4 outputs. Video generation spends Flow credits and is capped by <code>--max-credits</code>.</p></div>
+    <div class="qa"><h3>Do I need an API key or to export cookies?</h3><p>No API key and no cookie export. The extension works inside your real Chrome session; cookies and passwords never leave Chrome.</p></div>
+    <div class="qa"><h3>Is flow-google-mcp free and open source?</h3><p>Yes — MIT licensed. It is an independent, unofficial project and is not affiliated with or endorsed by Google. Google Flow's terms and your Flow plan/credits apply.</p></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>Links</h2>
+  <div class="links">
+    <a href="https://github.com/umerwaqas92/flow-google-mcp">⭐ GitHub — umerwaqas92/flow-google-mcp<small>Source code, issues, releases</small></a>
+    <a href="https://github.com/umerwaqas92/flow-google-mcp/blob/main/docs/SETUP.md">📖 Setup guide<small>Step-by-step install with screenshots</small></a>
+    <a href="https://youtu.be/2IVNDy86uj4">▶ Launch video<small>40-second demo on YouTube</small></a>
+    <a href="https://dev.to/umerwaqas92/turn-google-flow-into-an-mcp-server-with-a-chrome-extension-no-api-key-3eic">✍️ Dev.to write-up<small>How and why it was built</small></a>
+    <a href="https://medium.com/@umerwaqas/turn-google-flow-into-an-mcp-server-with-a-chrome-extension-no-api-key-4b507d9d9c29">✍️ Medium article<small>The same deep-dive on Medium</small></a>
+    <a href="https://www.npmjs.com/package/flow-google-mcp">📦 npm package<small><code>flow-google-mcp</code> — install the CLI + MCP server</small></a>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>flow-google-mcp</b> — unofficial Google Flow MCP server, Chrome extension and CLI. MIT licensed. Not affiliated with or endorsed by Google. Google Flow, Gemini, Veo, Nano Banana and Omni are trademarks of Google LLC.</p>
+    <p style="margin-top:8px"><a href="https://github.com/umerwaqas92/flow-google-mcp">GitHub</a> · <a href="https://github.com/umerwaqas92/flow-google-mcp/blob/main/LICENSE">License</a> · <a href="https://github.com/umerwaqas92/flow-google-mcp/blob/main/SECURITY.md">Security</a></p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "flow-google-mcp",
+      "alternateName": ["Google Flow MCP server", "flow-mcp", "Google Flow MCP"],
+      "description": "Unofficial Google Flow MCP server: Chrome extension + local MCP server + CLI that lets AI agents like Claude, Cursor, Codex and OpenCode generate Nano Banana images and Veo 3.1 / Omni videos on Google Flow with your own account — no API key, no cookie export.",
+      "codeRepository": "https://github.com/umerwaqas92/flow-google-mcp",
+      "url": "https://umerwaqas92.github.io/flow-google-mcp/",
+      "programmingLanguage": "JavaScript",
+      "license": "https://opensource.org/licenses/MIT",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "keywords": "Google Flow MCP server, Google Flow MCP, flow-google-mcp, flow-mcp, MCP server, Model Context Protocol, Chrome extension, Claude, Claude Code, Cursor, Codex, OpenCode, Nano Banana, Veo 3.1, Omni 1.2, image-to-video, AI agents"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is there an MCP server for Google Flow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. flow-google-mcp is an open-source, unofficial MCP server for Google Flow (flow.google.com). It runs locally as flow-mcp (stdio transport) and exposes Flow actions as MCP tools any MCP client can call — Claude Desktop, Claude Code, Cursor, Codex, OpenCode or your own agent. A Chrome extension connects the server to your signed-in Flow tab."}},
+        {"@type": "Question", "name": "Does Google Flow have a public API?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google Flow has no public API, so flow-google-mcp drives the real Flow web app in your Chrome window instead of replaying hidden endpoints or asking for cookies. Generations run on your own Flow plan and credits."}},
+        {"@type": "Question", "name": "Can flow-google-mcp generate Nano Banana images and Veo / Omni videos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Images use Flow's Nano Banana model (0 Flow credits, daily image quota). Video supports Veo 3.1 Lite (720p, 8s) and Omni 1.2 Flash (360p/720p, 3–15s), with 16:9 or 9:16 aspect ratio, optional start frame or reference image (image-to-video), and 1–4 outputs."}},
+        {"@type": "Question", "name": "Do I need an API key or to export cookies?", "acceptedAnswer": {"@type": "Answer", "text": "No API key and no cookie export. The Chrome extension works inside your real Chrome session; cookies and passwords never leave Chrome, and the local bridge listens on 127.0.0.1 only."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

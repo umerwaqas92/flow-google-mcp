@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://umerwaqas92.github.io/flow-google-mcp/sitemap.xml

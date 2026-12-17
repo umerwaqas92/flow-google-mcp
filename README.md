@@ -1,11 +1,17 @@
-# Google Flow MCP (unofficial)
+# Google Flow MCP server — flow-google-mcp (unofficial)
 
-A **Chrome extension + local MCP server + CLI** that lets AI agents create media on [flow.google.com](https://flow.google.com/) using your own signed-in Google session and Flow plan.
+[![Google Flow MCP server](https://img.shields.io/badge/Google%20Flow-MCP%20server-1a73e8)](https://github.com/umerwaqas92/flow-google-mcp)
+[![Chrome extension](https://img.shields.io/badge/Chrome-extension-34a853)](https://github.com/umerwaqas92/flow-google-mcp)
+[![MCP](https://img.shields.io/badge/MCP-model--context--protocol-8b5cf6)](https://modelcontextprotocol.io)
+[![AI agents](https://img.shields.io/badge/AI%20agents-Claude%20%7C%20Cursor%20%7C%20Codex%20%7C%20OpenCode-ff4fa3)](https://github.com/umerwaqas92/flow-google-mcp#connect-an-mcp-client)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
-- **Images**: text-to-image, image editing, image-to-image with a reference
-- **Videos**: text-to-video, image-to-video, video editing, video extension
+**flow-google-mcp** is an unofficial **Google Flow MCP server**: a **Chrome extension + local MCP server (`flow-mcp`) + CLI (`flow`)** that lets AI agents like **Claude, Claude Code, Cursor, Codex and OpenCode** create media on **Google Flow** ([flow.google.com](https://flow.google.com/)) using your own signed-in Google account and Flow plan. It generates **Nano Banana images**, **Veo 3.1 Lite / Omni 1.2 Flash videos**, **image-to-video** clips, and edits or extends videos — with **no API key, no password sharing and no cookie export**.
+
+- **Images (Nano Banana)**: text-to-image, image editing, image-to-image with a reference
+- **Videos (Veo 3.1 Lite / Omni 1.2 Flash)**: text-to-video, image-to-video from a start frame or reference image, video editing, video extension
 - **Library**: credits, projects, project media, direct full-quality downloads
-- **No API key, no password sharing, no cookie export**: the extension works inside your real Chrome session
+- **Works with your own session**: the Chrome extension drives Flow's real UI inside the Flow tab you already have open
 
 > Unofficial project. Not affiliated with or endorsed by Google. It automates the Flow web app on your own account, so Google's terms and your Flow plan/credits apply. Flow's internal interface can change at any time.
 
@@ -380,6 +386,38 @@ flow-google-mcp/
 
 ---
 
+## Google Flow MCP server — FAQ
+
+### Is there an MCP server for Google Flow?
+Yes. **flow-google-mcp** is an open-source, unofficial **MCP server for Google Flow** (`flow.google.com`). It runs locally (`flow-mcp`, stdio transport) and exposes Flow actions as MCP tools any MCP client can call — Claude Desktop, Claude Code, Cursor, Codex, OpenCode or your own agent. A Chrome extension connects the server to your signed-in Flow tab, and nothing is sent to a third-party server.
+
+### Does Google Flow have a public API?
+No. Google Flow has no public API, so this project drives the real Flow web app in your Chrome window instead of replaying hidden endpoints or asking for cookies. Generations run on your own Flow plan and credits, and account protections / reCAPTCHA stay intact.
+
+### How is this different from other Google Flow MCP servers?
+- **No cookie export or password sharing:** API-style tools often ask you to paste Google cookies into a script; here the extension uses the Flow tab already open in Chrome.
+- **Chrome extension, not a separate browser:** it adopts your existing `flow.google.com` tab — no new browser window and no Playwright profile to sign in again.
+- **Localhost-only bridge:** the bridge listens on `127.0.0.1:17346` and accepts extension connections only.
+- **Credit guardrails:** video commands show Flow's estimate and respect `--max-credits`; Flow Agent approvals are auto-accepted only within your cap.
+- **MCP + CLI in one:** use `flow-mcp` from an agent or `flow` from a terminal (`flow image`, `flow video`, `flow edit-image`, `flow edit-video`, `flow extend-video`).
+
+### How do I connect Google Flow to Claude, Claude Code, Cursor, Codex or OpenCode?
+Install the package, load the unpacked extension once, then add the `flow-mcp` stdio server to your client's MCP config. Ready-to-paste configs for Claude Code, Claude Desktop, Cursor and OpenCode are in [Connect an MCP client](#connect-an-mcp-client); the full walkthrough with screenshots is in [docs/SETUP.md](docs/SETUP.md).
+
+### Can it generate Nano Banana images and Veo / Omni videos?
+Yes. Images use Flow's Nano Banana model (0 Flow credits, daily image quota). Video supports Veo 3.1 Lite (720p, 8s) and Omni 1.2 Flash (360p/720p, 3–15s), with 16:9 or 9:16 aspect ratio, an optional start frame or reference image (image-to-video), and 1–4 outputs. Video generation spends Flow credits and is capped by `--max-credits`.
+
+### Do I need an API key or to export cookies?
+No API key and no cookie export. The extension works inside your real Chrome session; cookies and passwords never leave Chrome.
+
+### Is flow-google-mcp free and open source?
+Yes — MIT licensed. It is an independent, unofficial project and is not affiliated with or endorsed by Google. Google Flow's terms and your Flow plan/credits apply.
+
+### Where can I see it in action?
+- Launch video: https://youtu.be/2IVNDy86uj4
+- Write-up: [Turn Google Flow into an MCP server with a Chrome extension (no API key)](https://dev.to/umerwaqas92/turn-google-flow-into-an-mcp-server-with-a-chrome-extension-no-api-key-3eic)
+- Setup guide with screenshots: [docs/SETUP.md](docs/SETUP.md)
+
 ## Contributing & open source
 
 Contributions are welcome! This project is released under the [MIT License](LICENSE).
@@ -412,7 +450,7 @@ If this project saves you time, please **star the repository** and share it with
 
 ⭐ [https://github.com/umerwaqas92/flow-google-mcp](https://github.com/umerwaqas92/flow-google-mcp)
 
-Launch posts and write-ups are collected in [docs/articles/README.md](docs/articles/README.md).
+Website: [umerwaqas92.github.io/flow-google-mcp](https://umerwaqas92.github.io/flow-google-mcp/) · Launch posts and write-ups: [docs/articles/README.md](docs/articles/README.md).
 
 ## License
 
